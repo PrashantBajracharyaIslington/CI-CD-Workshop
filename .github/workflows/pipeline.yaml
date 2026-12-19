@@ -40,6 +40,6 @@ jobs:
 
       - name: "Docker Pull and Restart Docker"
         run: |
-          ssh -t ubuntu@$SERVER_IP -i pem.pem 'docker pull buzzra/portfolio'
-          ssh -t ubuntu@$SERVER_IP -i pem.pem 'docker stop Portfolio && docker rm Portfolio'
-          ssh -t ubuntu@$SERVER_IP -i pem.pem 'docker run --name Portfolio -p 80:80 -d buzzra/portfolio'
+          ssh ubuntu@$SERVER_IP -i pem.pem 'docker pull buzzra/portfolio'
+          ssh ubuntu@$SERVER_IP -i pem.pem 'docker stop Portfolio && docker rm Portfolio'
+          ssh ubuntu@$SERVER_IP -i pem.pem 'docker run --name Portfolio -p 80:80 -d buzzra/portfolio'
